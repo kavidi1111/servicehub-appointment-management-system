@@ -16,12 +16,13 @@ app.use(express.json())
 const userRoutes = require('./routes/userRoutes')
 const businessRoutes = require('./routes/businessRoutes')
 const serviceRoutes = require('./routes/serviceRoutes')
+const staffRoutes = require('./routes/staffRoutes')
 
 // API Routes
 app.use('/api/users', userRoutes)
 app.use('/api/businesses', businessRoutes)
 app.use('/api/services', serviceRoutes)
-
+app.use('/api/staff', staffRoutes)
 
 // Test API route
 app.get('/', (req, res) => {

@@ -97,7 +97,10 @@ function BusinessOwnerDashboard() {
           </div>
 
           {/* Manage Staff */}
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          <div
+            onClick={() => navigate('/my-staff')}
+            className="cursor-pointer rounded-2xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
             <div className="mb-4 inline-flex rounded-xl bg-green-100 p-3 text-green-600">
               <Users size={25} />
             </div>
