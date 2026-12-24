@@ -6,7 +6,8 @@ import {
   Store,
   Users,
   BriefcaseBusiness,
-  LogOut
+  LogOut,
+  ClipboardList
 } from 'lucide-react'
 
 function BusinessOwnerDashboard() {
@@ -111,6 +112,24 @@ function BusinessOwnerDashboard() {
 
             <p className="mt-2 text-sm text-gray-500">
               Add and manage your business staff.
+            </p>
+          </div>
+
+          {/* Manage Appointments */}
+          <div
+            onClick={() => navigate('/manage-appointments')}
+            className="cursor-pointer rounded-2xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
+            <div className="mb-4 inline-flex rounded-xl bg-orange-100 p-3 text-orange-600">
+              <ClipboardList size={25} />
+            </div>
+
+            <h3 className="text-lg font-bold text-gray-900">
+              Manage Appointments
+            </h3>
+
+            <p className="mt-2 text-sm text-gray-500">
+              View and manage customer appointments.
             </p>
           </div>
 

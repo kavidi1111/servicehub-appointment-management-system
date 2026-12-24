@@ -9,6 +9,7 @@ import ManageServices from './pages/ManageServices'
 import ManageStaff from './pages/ManageStaff'
 import BookAppointment from './pages/BookAppointment'
 import MyAppointments from './pages/MyAppointments'
+import ManageAppointments from './pages/ManageAppointments'
 
 import ProtectedRoute from './components/ProtectedRoute'
 import RoleBasedRoute from './components/RoleBasedRoute'
@@ -100,6 +101,16 @@ function App() {
           element={
             <RoleBasedRoute allowedRoles={['business_owner']}>
               <ManageStaff />
+            </RoleBasedRoute>
+          }
+        />
+
+        {/* Manage Appointments Route */}
+        <Route
+          path="/manage-appointments"
+          element={
+            <RoleBasedRoute allowedRoles={['business_owner']}>
+              <ManageAppointments />
             </RoleBasedRoute>
           }
         />
