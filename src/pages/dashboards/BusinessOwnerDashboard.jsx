@@ -60,7 +60,11 @@ function BusinessOwnerDashboard() {
         {/* Dashboard Cards */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          {/* My Business */}
+          <div
+            onClick={() => navigate('/my-businesses')}
+            className="cursor-pointer rounded-2xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
             <div className="mb-4 inline-flex rounded-xl bg-purple-100 p-3 text-purple-600">
               <Store size={25} />
             </div>
@@ -74,7 +78,11 @@ function BusinessOwnerDashboard() {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          {/* Manage Services */}
+          <div
+            onClick={() => navigate('/my-services')}
+            className="cursor-pointer rounded-2xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
             <div className="mb-4 inline-flex rounded-xl bg-blue-100 p-3 text-blue-600">
               <BriefcaseBusiness size={25} />
             </div>
@@ -88,6 +96,7 @@ function BusinessOwnerDashboard() {
             </p>
           </div>
 
+          {/* Manage Staff */}
           <div className="rounded-2xl bg-white p-6 shadow-sm">
             <div className="mb-4 inline-flex rounded-xl bg-green-100 p-3 text-green-600">
               <Users size={25} />

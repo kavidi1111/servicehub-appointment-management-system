@@ -14,9 +14,14 @@ app.use(express.json())
 
 // Import routes
 const userRoutes = require('./routes/userRoutes')
+const businessRoutes = require('./routes/businessRoutes')
+const serviceRoutes = require('./routes/serviceRoutes')
 
 // API Routes
 app.use('/api/users', userRoutes)
+app.use('/api/businesses', businessRoutes)
+app.use('/api/services', serviceRoutes)
+
 
 // Test API route
 app.get('/', (req, res) => {

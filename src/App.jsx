@@ -4,6 +4,8 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import MyBusiness from './pages/MyBusiness'
+import ManageServices from './pages/ManageServices'
 
 import ProtectedRoute from './components/ProtectedRoute'
 import RoleBasedRoute from './components/RoleBasedRoute'
@@ -18,6 +20,7 @@ import AdminDashboard from './pages/dashboards/AdminDashboard'
 function App() {
   return (
     <Routes>
+
       {/* Public Routes */}
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
@@ -25,6 +28,7 @@ function App() {
 
       {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
+
         <Route path="/dashboard" element={<DashboardRedirect />} />
 
         <Route
@@ -41,6 +45,26 @@ function App() {
           element={
             <RoleBasedRoute allowedRoles={['business_owner']}>
               <BusinessOwnerDashboard />
+            </RoleBasedRoute>
+          }
+        />
+
+        {/* My Business Route */}
+        <Route
+          path="/my-businesses"
+          element={
+            <RoleBasedRoute allowedRoles={['business_owner']}>
+              <MyBusiness />
+            </RoleBasedRoute>
+          }
+        />
+
+        {/* Manage Services Route */}
+        <Route
+          path="/my-services"
+          element={
+            <RoleBasedRoute allowedRoles={['business_owner']}>
+              <ManageServices />
             </RoleBasedRoute>
           }
         />
@@ -62,10 +86,12 @@ function App() {
             </RoleBasedRoute>
           }
         />
+
       </Route>
 
       {/* Unknown Routes */}
       <Route path="*" element={<Navigate to="/" replace />} />
+
     </Routes>
   )
 }
