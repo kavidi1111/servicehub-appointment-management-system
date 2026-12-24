@@ -7,7 +7,6 @@ const createService = async (req, res) => {
   try {
     const { business, serviceName, description, price, duration } = req.body
 
-    // Check whether business exists and belongs to logged-in owner
     const existingBusiness = await Business.findOne({
       _id: business,
       owner: req.user._id
@@ -39,7 +38,7 @@ const createService = async (req, res) => {
   }
 }
 
-// Get services belonging to a business
+// Get services belonging to a business (Owner)
 const getBusinessServices = async (req, res) => {
   try {
     const existingBusiness = await Business.findOne({
@@ -64,6 +63,38 @@ const getBusinessServices = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: 'Failed to load services.',
+      error: error.message
+    })
+  }
+}
+
+// Get active services for an approved business (Public)
+const getPublicBusinessServices = async (req, res) => {
+  try {
+    const business = await Business.findOne({
+      _id: req.params.businessId,
+      isApproved: true,
+      isActive: true
+    })
+
+    if (!business) {
+      return res.status(404).json({
+        message: 'Approved business not found.'
+      })
+    }
+
+    const services = await Service.find({
+      business: req.params.businessId,
+      isActive: true
+    })
+
+    res.status(200).json({
+      count: services.length,
+      services
+    })
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to load public services.',
       error: error.message
     })
   }
@@ -151,6 +182,7 @@ const deleteService = async (req, res) => {
 module.exports = {
   createService,
   getBusinessServices,
+  getPublicBusinessServices,
   updateService,
   deleteService
 }

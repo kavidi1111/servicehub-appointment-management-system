@@ -17,12 +17,14 @@ const userRoutes = require('./routes/userRoutes')
 const businessRoutes = require('./routes/businessRoutes')
 const serviceRoutes = require('./routes/serviceRoutes')
 const staffRoutes = require('./routes/staffRoutes')
+const appointmentRoutes = require('./routes/appointmentRoutes')
 
 // API Routes
 app.use('/api/users', userRoutes)
 app.use('/api/businesses', businessRoutes)
 app.use('/api/services', serviceRoutes)
 app.use('/api/staff', staffRoutes)
+app.use('/api/appointments', appointmentRoutes)
 
 // Test API route
 app.get('/', (req, res) => {

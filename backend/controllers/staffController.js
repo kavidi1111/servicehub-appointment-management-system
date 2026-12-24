@@ -13,7 +13,6 @@ const createStaff = async (req, res) => {
       position
     } = req.body
 
-    // Check whether business belongs to logged-in owner
     const existingBusiness = await Business.findOne({
       _id: business,
       owner: req.user._id
@@ -45,7 +44,7 @@ const createStaff = async (req, res) => {
   }
 }
 
-// Get staff members belonging to a business
+// Get staff members belonging to a business (Owner)
 const getBusinessStaff = async (req, res) => {
   try {
     const existingBusiness = await Business.findOne({
@@ -70,6 +69,38 @@ const getBusinessStaff = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: 'Failed to load staff members.',
+      error: error.message
+    })
+  }
+}
+
+// Get active staff members for an approved business (Public)
+const getPublicBusinessStaff = async (req, res) => {
+  try {
+    const business = await Business.findOne({
+      _id: req.params.businessId,
+      isApproved: true,
+      isActive: true
+    })
+
+    if (!business) {
+      return res.status(404).json({
+        message: 'Approved business not found.'
+      })
+    }
+
+    const staff = await Staff.find({
+      business: req.params.businessId,
+      isActive: true
+    }).select('-email')
+
+    res.status(200).json({
+      count: staff.length,
+      staff
+    })
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to load public staff members.',
       error: error.message
     })
   }
@@ -163,6 +194,7 @@ const deleteStaff = async (req, res) => {
 module.exports = {
   createStaff,
   getBusinessStaff,
+  getPublicBusinessStaff,
   updateStaff,
   deleteStaff
 }

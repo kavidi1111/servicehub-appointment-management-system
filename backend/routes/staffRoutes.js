@@ -1,11 +1,11 @@
 
-
 const express = require('express')
 const router = express.Router()
 
 const {
   createStaff,
   getBusinessStaff,
+  getPublicBusinessStaff,
   updateStaff,
   deleteStaff
 } = require('../controllers/staffController')
@@ -15,6 +15,12 @@ const {
   authorizeRoles
 } = require('../middleware/authMiddleware')
 
+// Get public staff members of an approved business
+router.get(
+  '/public/business/:businessId',
+  getPublicBusinessStaff
+)
+
 // Create a staff member
 router.post(
   '/',
@@ -23,7 +29,7 @@ router.post(
   createStaff
 )
 
-// Get staff members of a business
+// Get staff members of a business (Owner)
 router.get(
   '/business/:businessId',
   protect,

@@ -60,6 +60,7 @@ function CustomerDashboard() {
         {/* Dashboard Cards */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
+          {/* Find Services */}
           <div className="rounded-2xl bg-white p-6 shadow-sm">
             <div className="mb-4 inline-flex rounded-xl bg-purple-100 p-3 text-purple-600">
               <Search size={25} />
@@ -72,8 +73,16 @@ function CustomerDashboard() {
             <p className="mt-2 text-sm text-gray-500">
               Discover businesses and services near you.
             </p>
+
+            <button
+              onClick={() => navigate('/book-appointment')}
+              className="mt-5 w-full rounded-lg bg-purple-600 py-2.5 font-semibold text-white transition hover:bg-purple-700"
+            >
+              Book Appointment
+            </button>
           </div>
 
+          {/* My Appointments */}
           <div className="rounded-2xl bg-white p-6 shadow-sm">
             <div className="mb-4 inline-flex rounded-xl bg-blue-100 p-3 text-blue-600">
               <CalendarCheck size={25} />
@@ -86,8 +95,16 @@ function CustomerDashboard() {
             <p className="mt-2 text-sm text-gray-500">
               View and manage your appointments.
             </p>
+
+            <button
+              onClick={() => navigate('/my-appointments')}
+              className="mt-5 w-full rounded-lg bg-blue-600 py-2.5 font-semibold text-white transition hover:bg-blue-700"
+            >
+              View My Appointments
+            </button>
           </div>
 
+          {/* Appointment History */}
           <div className="rounded-2xl bg-white p-6 shadow-sm">
             <div className="mb-4 inline-flex rounded-xl bg-green-100 p-3 text-green-600">
               <Clock size={25} />

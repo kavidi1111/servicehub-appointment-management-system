@@ -7,6 +7,8 @@ import Register from './pages/Register'
 import MyBusiness from './pages/MyBusiness'
 import ManageServices from './pages/ManageServices'
 import ManageStaff from './pages/ManageStaff'
+import BookAppointment from './pages/BookAppointment'
+import MyAppointments from './pages/MyAppointments'
 
 import ProtectedRoute from './components/ProtectedRoute'
 import RoleBasedRoute from './components/RoleBasedRoute'
@@ -32,6 +34,7 @@ function App() {
 
         <Route path="/dashboard" element={<DashboardRedirect />} />
 
+        {/* Customer Dashboard */}
         <Route
           path="/customer-dashboard"
           element={
@@ -41,6 +44,27 @@ function App() {
           }
         />
 
+        {/* Book Appointment Route */}
+        <Route
+          path="/book-appointment"
+          element={
+            <RoleBasedRoute allowedRoles={['customer']}>
+              <BookAppointment />
+            </RoleBasedRoute>
+          }
+        />
+
+        {/* My Appointments Route */}
+        <Route
+          path="/my-appointments"
+          element={
+            <RoleBasedRoute allowedRoles={['customer']}>
+              <MyAppointments />
+            </RoleBasedRoute>
+          }
+        />
+
+        {/* Business Owner Dashboard */}
         <Route
           path="/business-owner-dashboard"
           element={
@@ -80,6 +104,7 @@ function App() {
           }
         />
 
+        {/* Staff Dashboard */}
         <Route
           path="/staff-dashboard"
           element={
@@ -89,6 +114,7 @@ function App() {
           }
         />
 
+        {/* Admin Dashboard */}
         <Route
           path="/admin-dashboard"
           element={

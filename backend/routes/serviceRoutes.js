@@ -5,6 +5,7 @@ const router = express.Router()
 const {
   createService,
   getBusinessServices,
+  getPublicBusinessServices,
   updateService,
   deleteService
 } = require('../controllers/serviceController')
@@ -14,6 +15,12 @@ const {
   authorizeRoles
 } = require('../middleware/authMiddleware')
 
+// Get public services of an approved business
+router.get(
+  '/public/business/:businessId',
+  getPublicBusinessServices
+)
+
 // Create a service
 router.post(
   '/',
@@ -22,7 +29,7 @@ router.post(
   createService
 )
 
-// Get services of a business
+// Get services of a business (Owner)
 router.get(
   '/business/:businessId',
   protect,

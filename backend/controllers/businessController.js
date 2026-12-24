@@ -54,6 +54,26 @@ const getMyBusinesses = async (req, res) => {
   }
 }
 
+// Get all approved businesses (Public)
+const getApprovedBusinesses = async (req, res) => {
+  try {
+    const businesses = await Business.find({
+      isApproved: true,
+      isActive: true
+    })
+
+    res.status(200).json({
+      count: businesses.length,
+      businesses
+    })
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to retrieve approved businesses',
+      error: error.message
+    })
+  }
+}
+
 // Update business details
 const updateBusiness = async (req, res) => {
   try {
@@ -128,6 +148,7 @@ const deleteBusiness = async (req, res) => {
 module.exports = {
   createBusiness,
   getMyBusinesses,
+  getApprovedBusinesses,
   updateBusiness,
   deleteBusiness
 }
