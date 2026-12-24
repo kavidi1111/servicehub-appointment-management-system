@@ -1,15 +1,70 @@
+
 import { Routes, Route, Navigate } from 'react-router-dom'
 
 import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
 
+import ProtectedRoute from './components/ProtectedRoute'
+import RoleBasedRoute from './components/RoleBasedRoute'
+
+import DashboardRedirect from './pages/DashboardRedirect'
+
+import CustomerDashboard from './pages/dashboards/CustomerDashboard'
+import BusinessOwnerDashboard from './pages/dashboards/BusinessOwnerDashboard'
+import StaffDashboard from './pages/dashboards/StaffDashboard'
+import AdminDashboard from './pages/dashboards/AdminDashboard'
+
 function App() {
   return (
     <Routes>
+      {/* Public Routes */}
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+
+      {/* Protected Routes */}
+      <Route element={<ProtectedRoute />}>
+        <Route path="/dashboard" element={<DashboardRedirect />} />
+
+        <Route
+          path="/customer-dashboard"
+          element={
+            <RoleBasedRoute allowedRoles={['customer']}>
+              <CustomerDashboard />
+            </RoleBasedRoute>
+          }
+        />
+
+        <Route
+          path="/business-owner-dashboard"
+          element={
+            <RoleBasedRoute allowedRoles={['business_owner']}>
+              <BusinessOwnerDashboard />
+            </RoleBasedRoute>
+          }
+        />
+
+        <Route
+          path="/staff-dashboard"
+          element={
+            <RoleBasedRoute allowedRoles={['staff']}>
+              <StaffDashboard />
+            </RoleBasedRoute>
+          }
+        />
+
+        <Route
+          path="/admin-dashboard"
+          element={
+            <RoleBasedRoute allowedRoles={['admin']}>
+              <AdminDashboard />
+            </RoleBasedRoute>
+          }
+        />
+      </Route>
+
+      {/* Unknown Routes */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

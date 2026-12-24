@@ -1,6 +1,8 @@
 
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import axios from 'axios'
+import { useAuth } from '../context/AuthContext'
 import {
   CalendarCheck,
   Mail,
@@ -11,15 +13,18 @@ import {
 } from 'lucide-react'
 
 function Login() {
-  // State variables
+  const { login } = useAuth()
+  const navigate = useNavigate()
+
   const [showPassword, setShowPassword] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  // Login form validation
-  const handleLogin = (event) => {
+  // Login through Backend API
+  const handleLogin = async (event) => {
     event.preventDefault()
 
     setError('')
@@ -37,12 +42,40 @@ function Login() {
       return
     }
 
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters.')
-      return
-    }
+    try {
+      setLoading(true)
 
-    setSuccess('Login form validated successfully!')
+      const response = await axios.post(
+        'http://localhost:5000/api/users/login',
+        {
+          email: email.trim(),
+          password: password
+        }
+      )
+
+      // Update authentication context
+      login(response.data.user, response.data.token)
+
+      setSuccess(`Welcome back, ${response.data.user.name}!`)
+
+      setPassword('')
+
+      // Navigate to dashboard
+      setTimeout(() => {
+        navigate('/dashboard')
+      }, 1000)
+
+    } catch (error) {
+      const responseData = error.response?.data
+
+      if (responseData?.errors?.length) {
+        setError(responseData.errors.map(item => item.message).join(', '))
+      } else {
+        setError(responseData?.message || 'Login failed. Please try again.')
+      }
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -155,10 +188,11 @@ function Login() {
           {/* Submit Button */}
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 py-3.5 font-semibold text-white transition hover:bg-purple-700"
+            disabled={loading}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 py-3.5 font-semibold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Sign In
-            <ArrowRight size={18} />
+            {loading ? 'Signing In...' : 'Sign In'}
+            {!loading && <ArrowRight size={18} />}
           </button>
 
         </form>

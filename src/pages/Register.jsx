@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import axios from 'axios'
 import {
   CalendarCheck,
   User,
@@ -12,7 +13,6 @@ import {
 } from 'lucide-react'
 
 function Register() {
-  // State variables
   const [showPassword, setShowPassword] = useState(false)
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
@@ -20,9 +20,10 @@ function Register() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  // Registration form validation
-  const handleRegister = (event) => {
+  // Register user through Backend API
+  const handleRegister = async (event) => {
     event.preventDefault()
 
     setError('')
@@ -40,8 +41,8 @@ function Register() {
       return
     }
 
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters.')
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.')
       return
     }
 
@@ -50,7 +51,36 @@ function Register() {
       return
     }
 
-    setSuccess('Registration form validated successfully!')
+    try {
+      setLoading(true)
+
+      const response = await axios.post(
+        'http://localhost:5000/api/users/register',
+        {
+          name: fullName.trim(),
+          email: email.trim(),
+          password: password
+        }
+      )
+
+      setSuccess(response.data.message || 'Registration successful!')
+
+      setFullName('')
+      setEmail('')
+      setPassword('')
+      setConfirmPassword('')
+
+    } catch (error) {
+      const responseData = error.response?.data
+
+      if (responseData?.errors?.length) {
+        setError(responseData.errors.map(item => item.message).join(', '))
+      } else {
+        setError(responseData?.message || 'Registration failed. Please try again.')
+      }
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -138,7 +168,7 @@ function Register() {
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder="Create a password"
                 required
-                minLength={6}
+                minLength={8}
                 className="w-full outline-none"
               />
 
@@ -194,10 +224,11 @@ function Register() {
           {/* Submit Button */}
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 py-3.5 font-semibold text-white transition hover:bg-purple-700"
+            disabled={loading}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 py-3.5 font-semibold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Create Account
-            <ArrowRight size={18} />
+            {loading ? 'Creating Account...' : 'Create Account'}
+            {!loading && <ArrowRight size={18} />}
           </button>
 
         </form>
